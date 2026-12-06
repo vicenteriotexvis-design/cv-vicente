@@ -1,0 +1,366 @@
+/* ===== Estilos generales: CV digital - Vicente García ===== */
+:root {
+    --azul-oscuro: #17365d;
+    --azul: #2c67f3;
+    --fondo: #f0f4f8;
+    --blanco: #ffffff;
+    --gris: #c9d3df;
+    --texto: #1f2937;
+    --texto-suave: #4b5563;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--texto);
+    background-color: var(--fondo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3 {
+    color: var(--azul-oscuro);
+    line-height: 1.2;
+}
+
+a {
+    color: var(--azul);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== Encabezado y menú ===== */
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 14px 40px;
+    background-color: var(--azul-oscuro);
+}
+
+.logo {
+    color: var(--blanco);
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    padding: 6px 16px;
+    color: var(--blanco);
+    text-decoration: none;
+    border-radius: 20px;
+}
+
+.menu a:hover,
+.menu a:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.menu a.activo {
+    background-color: var(--azul);
+    font-weight: bold;
+}
+
+/* Botón hamburguesa (solo móvil) */
+.menu-toggle {
+    display: none;
+}
+
+.menu-btn {
+    display: none;
+    color: var(--blanco);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* ===== Contenido ===== */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+}
+
+.titulo-seccion {
+    margin-bottom: 4px;
+    font-size: 36px;
+}
+
+.titulo-seccion::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 5px;
+    margin-top: 8px;
+    background-color: var(--azul);
+    border-radius: 3px;
+}
+
+.subtitulo {
+    margin-top: 12px;
+    color: var(--texto-suave);
+}
+
+/* ===== Inicio ===== */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 30px 0;
+}
+
+.hero img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--blanco);
+    background-color: var(--gris);
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 48px;
+}
+
+.hero .rol {
+    margin: 8px 0 16px;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--azul);
+}
+
+.boton {
+    display: inline-block;
+    margin: 8px 8px 0 0;
+    padding: 12px 28px;
+    color: var(--blanco);
+    background-color: var(--azul);
+    border: 2px solid var(--azul);
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.boton:hover,
+.boton:focus {
+    background-color: var(--azul-oscuro);
+    border-color: var(--azul-oscuro);
+}
+
+.boton.secundario {
+    color: var(--azul);
+    background-color: var(--blanco);
+}
+
+.boton.secundario:hover,
+.boton.secundario:focus {
+    color: var(--blanco);
+    background-color: var(--azul);
+}
+
+/* ===== Tarjetas ===== */
+.tarjeta {
+    margin: 20px 0;
+    padding: 24px;
+    background-color: var(--blanco);
+    border: 1px solid var(--gris);
+    border-radius: 12px;
+}
+
+.tarjeta h2,
+.tarjeta h3 {
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.columnas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.columnas .tarjeta {
+    margin: 0;
+}
+
+/* Etiquetas de intereses */
+.etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.etiquetas li {
+    padding: 6px 16px;
+    background-color: var(--fondo);
+    border: 2px solid var(--azul);
+    border-radius: 20px;
+}
+
+/* ===== Línea de tiempo (formación) ===== */
+.linea-tiempo {
+    margin-top: 30px;
+    padding-left: 30px;
+    border-left: 4px solid var(--azul);
+}
+
+.linea-tiempo .tarjeta {
+    position: relative;
+    margin-top: 0;
+}
+
+.linea-tiempo .tarjeta::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: -44px;
+    width: 18px;
+    height: 18px;
+    background-color: var(--azul);
+    border-radius: 50%;
+}
+
+.periodo {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 15px;
+}
+
+/* ===== Habilidades ===== */
+.habilidad {
+    margin-bottom: 14px;
+}
+
+.barra {
+    height: 10px;
+    background-color: var(--gris);
+    border-radius: 5px;
+}
+
+.barra span {
+    display: block;
+    height: 100%;
+    background-color: var(--azul);
+    border-radius: 5px;
+}
+
+.nivel-85 { width: 85%; }
+.nivel-80 { width: 80%; }
+.nivel-70 { width: 70%; }
+.nivel-60 { width: 60%; }
+.nivel-50 { width: 50%; }
+
+/* ===== Portafolio ===== */
+.proyecto img {
+    width: 100%;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background-color: var(--gris);
+}
+
+.proyecto:hover {
+    border-color: var(--azul);
+}
+
+/* ===== Pie de página ===== */
+.pie {
+    padding: 22px 24px;
+    color: var(--blanco);
+    text-align: center;
+    background-color: var(--azul-oscuro);
+}
+
+.pie p {
+    margin: 0;
+    font-size: 15px;
+}
+
+.pie a {
+    color: #93c5fd;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.pie a:hover,
+.pie a:focus {
+    color: var(--blanco);
+    text-decoration: underline;
+}
+
+/* ===== Diseño adaptable (móvil) ===== */
+@media (max-width: 768px) {
+    .encabezado {
+        padding: 14px 20px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .menu-toggle:checked ~ nav .menu {
+        display: flex;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .hero img {
+        width: 200px;
+        height: 200px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .titulo-seccion {
+        font-size: 28px;
+    }
+
+    .linea-tiempo {
+        padding-left: 22px;
+    }
+
+    .linea-tiempo .tarjeta::before {
+        left: -36px;
+    }
+}
